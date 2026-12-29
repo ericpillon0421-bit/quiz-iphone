@@ -97,6 +97,24 @@
       white-space: nowrap;
     }
 
+    .header-metrics {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .good-count {
+      padding: 8px 12px;
+      border: 1px solid #dce8df;
+      border-radius: 6px;
+      background: #f7faf8;
+      color: #45524a;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
     .progress {
       height: 7px;
       margin-top: 22px;
@@ -425,6 +443,110 @@
     .result h2 { margin: 12px 0 8px; font-size: 32px; }
     .score { color: #268d3f; font-size: 56px; font-weight: 800; }
 
+    .diploma {
+      position: relative;
+      display: none;
+      grid-template-columns: 128px minmax(0, 1fr) 54px;
+      align-items: center;
+      gap: 22px;
+      max-width: 760px;
+      margin: 0 auto 34px;
+      padding: 24px;
+      overflow: hidden;
+      border: 2px solid var(--green);
+      border-radius: 10px;
+      background:
+        linear-gradient(135deg, rgba(61, 205, 88, 0.07), transparent 55%),
+        #fff;
+      box-shadow: 0 12px 32px rgba(27, 38, 32, 0.1);
+      text-align: left;
+    }
+
+    .diploma.visible {
+      display: grid;
+      animation: diploma-in 500ms ease-out both;
+    }
+
+    .diploma-mascot {
+      width: 128px;
+      height: 128px;
+      border: 4px solid #e8f5ea;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 54%;
+      animation: mascot-diploma-dance 1.8s ease-in-out infinite;
+    }
+
+    .diploma-kicker {
+      margin: 0 0 8px;
+      color: #238143;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+    }
+
+    .diploma h2 {
+      margin: 0;
+      color: var(--ink);
+      font-size: clamp(20px, 3vw, 27px);
+      line-height: 1.2;
+    }
+
+    .diploma-copy > p:not(.diploma-kicker, .diploma-disclaimer) {
+      margin: 9px 0;
+      color: #4a544e;
+      line-height: 1.45;
+    }
+
+    .diploma-score {
+      display: inline-block;
+      margin-top: 3px;
+      padding: 6px 10px;
+      border-radius: 5px;
+      background: #eaf6ec;
+      color: #237b3b;
+      font-weight: 800;
+    }
+
+    .diploma-disclaimer {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .diploma-seal {
+      display: grid;
+      width: 52px;
+      height: 52px;
+      place-items: center;
+      border: 2px solid #ccebd1;
+      border-radius: 50%;
+      background: #f1faf2;
+      font-size: 28px;
+      animation: seal-wiggle 2.4s ease-in-out infinite;
+    }
+
+    @keyframes diploma-in {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes mascot-diploma-dance {
+      0%, 100% { transform: translateY(0) rotate(0); }
+      18% { transform: translateY(-7px) rotate(-8deg); }
+      38% { transform: translateY(0) rotate(7deg); }
+      58% { transform: translateY(-4px) rotate(0); }
+      78% { transform: translateY(0) rotate(6deg); }
+    }
+
+    @keyframes seal-wiggle {
+      0%, 84%, 100% { transform: rotate(0); }
+      89% { transform: rotate(-12deg); }
+      94% { transform: rotate(12deg); }
+    }
+
     @media (max-width: 700px) {
       body { padding: 16px 10px; }
       .content { grid-template-columns: 1fr; gap: 22px; }
@@ -453,7 +575,17 @@
       .nuclear-mark { width: 42px; height: 42px; flex-basis: 42px; }
       .subtitle { max-width: 220px; line-height: 1.4; }
       .counter { font-size: 13px; }
+      .header-metrics { width: 100%; }
+      .good-count { font-size: 12px; }
       .answer { font-size: 15px; }
+      .diploma {
+        grid-template-columns: 76px minmax(0, 1fr);
+        gap: 12px;
+        padding: 16px;
+      }
+      .diploma-mascot { width: 76px; height: 76px; }
+      .diploma-seal { grid-column: 1; grid-row: 2; justify-self: center; }
+      .diploma-copy { grid-column: 2; grid-row: 1 / span 2; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -478,7 +610,10 @@
               <p class="subtitle">Qualité et culture de sûreté nucléaire</p>
             </div>
           </div>
-          <span class="counter" id="counter">Question 1/10</span>
+          <div class="header-metrics">
+            <span class="counter" id="counter">Question 1/10</span>
+            <span class="good-count" id="good-count">Bonnes réponses : 0/10</span>
+          </div>
         </div>
         <div class="progress"><div class="progress-bar" id="progress"></div></div>
       </header>
@@ -525,6 +660,17 @@
       </div>
     </section>
     <section class="result" id="result">
+      <article class="diploma" id="diploma">
+        <img class="diploma-mascot" src="mascotte-nuc-team.png" alt="La mascotte NUC TEAM fait une danse de célébration">
+        <div class="diploma-copy">
+          <p class="diploma-kicker">Diplôme humoristique · non officiel</p>
+          <h2>Super-héros de la culture de sûreté !</h2>
+          <p>Décerné pour avoir obtenu au moins 80 % de bonnes réponses à ce quiz.</p>
+          <span class="diploma-score" id="diploma-score"></span>
+          <p class="diploma-disclaimer">Quiz de sensibilisation uniquement : ce diplôme ne vaut ni formation ni certification ISO 19443.</p>
+        </div>
+        <span class="diploma-seal" aria-hidden="true">🏅</span>
+      </article>
       <div class="result-icon" id="result-icon"></div>
       <h2 id="result-title"></h2>
       <div class="score" id="score"></div>
@@ -676,16 +822,24 @@
     const feedbackEl = document.getElementById("feedback");
     const nextBtn = document.getElementById("next");
     const counterEl = document.getElementById("counter");
+    const goodCountEl = document.getElementById("good-count");
     const progressEl = document.getElementById("progress");
     const resultEl = document.getElementById("result");
     const mascotStripEl = document.getElementById("mascot-strip");
     const mascotLineEl = document.getElementById("mascot-line");
     const plantVisualEl = document.getElementById("plant-visual");
+    const diplomaEl = document.getElementById("diploma");
+    const diplomaScoreEl = document.getElementById("diploma-score");
+
+    function updateGoodCount() {
+      goodCountEl.textContent = `Bonnes réponses : ${score}/${questions.length}`;
+    }
 
     function renderQuestion() {
       answered = false;
       const item = questions[current];
-      counterEl.textContent = `Question ${current + 1}/10`;
+      counterEl.textContent = `Question ${current + 1}/${questions.length}`;
+      updateGoodCount();
       progressEl.style.width = `${((current + 1) / questions.length) * 100}%`;
       mascotLineEl.textContent = item.mascotLine;
       mascotStripEl.dataset.motion = item.motion;
@@ -727,6 +881,7 @@
 
       if (index === item.correct) {
         score++;
+        updateGoodCount();
         feedbackEl.textContent = "Bonne réponse !";
         feedbackEl.className = "feedback correct";
       } else {
@@ -742,12 +897,16 @@
     }
 
     function showResult() {
+      const passingScore = Math.ceil(questions.length * 0.8);
+      const passed = score >= passingScore;
       panel.style.display = "none";
       resultEl.classList.add("visible");
-      document.getElementById("score").textContent = `${score}/10`;
-      document.getElementById("result-icon").textContent = score >= 8 ? "🏆" : score >= 5 ? "⚛" : "📘";
+      document.getElementById("score").textContent = `${score}/${questions.length}`;
+      document.getElementById("result-icon").textContent = passed ? "🏅" : score >= questions.length / 2 ? "⚛" : "📘";
       document.getElementById("result-title").textContent =
-        score === 10 ? "Parfait !" : score >= 8 ? "Très bon score !" : score >= 5 ? "Pas mal !" : "À retenter !";
+        score === questions.length ? "Parfait !" : passed ? "Bravo, seuil atteint !" : score >= questions.length / 2 ? "Pas mal !" : "À retenter !";
+      diplomaEl.classList.toggle("visible", passed);
+      diplomaScoreEl.textContent = `${score}/${questions.length} bonnes réponses · ${Math.round((score / questions.length) * 100)} %`;
     }
 
     nextBtn.addEventListener("click", () => {
@@ -762,6 +921,7 @@
     document.getElementById("restart").addEventListener("click", () => {
       current = 0;
       score = 0;
+      diplomaEl.classList.remove("visible");
       resultEl.classList.remove("visible");
       panel.style.display = "block";
       renderQuestion();
