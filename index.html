@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Quiz iPhone</title>
+  <title>Quiz ISO 19443 | Culture de sûreté nucléaire</title>
   <style>
     :root {
-      --blue: #007aff;
-      --blue-dark: #005ecb;
-      --ink: #1d1d1f;
-      --muted: #6e6e73;
-      --line: #d2d2d7;
-      --good: #34c759;
-      --bad: #ff3b30;
+      --blue: #00b89c;
+      --blue-dark: #008f7a;
+      --ink: #15283e;
+      --muted: #66788c;
+      --line: #d4dfe8;
+      --good: #18864b;
+      --bad: #c63732;
     }
 
     * { box-sizing: border-box; }
@@ -26,39 +26,68 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       color: var(--ink);
       background:
-        radial-gradient(circle at 15% 15%, rgba(255, 255, 255, 0.9), transparent 30%),
-        linear-gradient(135deg, #dcecff 0%, #f6f0ff 55%, #fff0f5 100%);
+        radial-gradient(circle at 15% 12%, rgba(0, 184, 156, 0.22), transparent 30%),
+        radial-gradient(circle at 88% 84%, rgba(244, 179, 65, 0.15), transparent 28%),
+        linear-gradient(135deg, #091a2b 0%, #10283e 55%, #17374b 100%);
     }
 
     .quiz {
       width: min(680px, 100%);
-      background: rgba(255, 255, 255, 0.94);
-      border: 1px solid rgba(255, 255, 255, 0.8);
+      background: rgba(250, 252, 253, 0.98);
+      border: 1px solid rgba(255, 255, 255, 0.35);
       border-radius: 28px;
-      box-shadow: 0 24px 60px rgba(43, 50, 82, 0.16);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.32);
       overflow: hidden;
     }
 
     .header {
       padding: 26px 28px 18px;
-      border-bottom: 1px solid #eeeef0;
+      border-bottom: 1px solid #294257;
+      background: linear-gradient(120deg, #10243a, #17364b);
     }
 
     .topline {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 16px;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .nuclear-mark {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+      place-items: center;
+      border: 1px solid rgba(244, 179, 65, 0.45);
+      border-radius: 15px;
+      background: rgba(244, 179, 65, 0.12);
+      color: #f4b341;
+      font-size: 27px;
     }
 
     h1 {
       margin: 0;
       font-size: clamp(24px, 5vw, 36px);
       letter-spacing: -1px;
+      color: #f6fafc;
+    }
+
+    .subtitle {
+      margin: 6px 0 0;
+      color: #a9bdcc;
+      font-size: 14px;
     }
 
     .counter {
-      color: var(--muted);
+      color: #c0d0dc;
       font-weight: 700;
       white-space: nowrap;
     }
@@ -66,7 +95,7 @@
     .progress {
       height: 7px;
       margin-top: 18px;
-      background: #ececf0;
+      background: #31485b;
       border-radius: 999px;
       overflow: hidden;
     }
@@ -74,7 +103,7 @@
     .progress-bar {
       height: 100%;
       width: 10%;
-      background: var(--blue);
+      background: #f4b341;
       border-radius: 999px;
       transition: width 250ms ease;
     }
@@ -126,6 +155,14 @@
 
     .feedback.correct { color: #248a3d; }
     .feedback.wrong { color: #d92d20; }
+    .feedback small {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.45;
+    }
 
     .next {
       display: none;
@@ -167,7 +204,13 @@
     <section id="quiz-panel">
       <header class="header">
         <div class="topline">
-          <h1>Quiz iPhone</h1>
+          <div class="title-row">
+            <span class="nuclear-mark" aria-hidden="true">⚛</span>
+            <div>
+              <h1>Quiz ISO 19443</h1>
+              <p class="subtitle">Qualité et culture de sûreté nucléaire</p>
+            </div>
+          </div>
           <span class="counter" id="counter">Question 1/10</span>
         </div>
         <div class="progress"><div class="progress-bar" id="progress"></div></div>
@@ -190,54 +233,114 @@
   <script>
     const questions = [
       {
-        question: "Quel fabricant produit l'iPhone ?",
-        answers: ["Samsung", "Apple", "Google", "Huawei"],
-        correct: 1
+        question: "À quelles organisations s’adresse principalement l’ISO 19443 ?",
+        answers: [
+          "Aux fournisseurs de produits ou services importants pour la sûreté nucléaire",
+          "Uniquement aux exploitants de centrales",
+          "Aux fabricants de matériel informatique grand public",
+          "Aux organismes de radioprotection uniquement"
+        ],
+        correct: 0,
+        explanation: "Elle vise les organisations de la chaîne d’approvisionnement du secteur nucléaire dont les produits ou services peuvent être importants pour la sûreté."
       },
       {
-        question: "Quel est le nom du système d'exploitation des iPhone ?",
-        answers: ["Android", "iPadOS", "iOS", "macOS"],
-        correct: 2
+        question: "Quel est le lien entre l’ISO 19443 et l’ISO 9001 ?",
+        answers: [
+          "L’ISO 19443 remplace l’ISO 9001 dans tous les secteurs",
+          "Elle s’appuie sur l’ISO 9001 et ajoute des exigences adaptées au secteur nucléaire",
+          "Elle ne concerne que la radioprotection des travailleurs",
+          "Elle définit des règles de conception des réacteurs"
+        ],
+        correct: 1,
+        explanation: "L’ISO 19443 reprend la base du système de management de la qualité de l’ISO 9001 et la complète pour la chaîne d’approvisionnement nucléaire."
       },
       {
-        question: "Quel assistant vocal est intégré à l'iPhone ?",
-        answers: ["Alexa", "Siri", "Bixby", "Copilot"],
-        correct: 1
+        question: "Que désigne l’expression « ITNS » dans le contexte de la norme ?",
+        answers: [
+          "Les inspections techniques non planifiées",
+          "Les produits et activités importants pour la sûreté nucléaire",
+          "Les installations temporaires de stockage",
+          "Les indicateurs de temps de fonctionnement"
+        ],
+        correct: 1,
+        explanation: "ITNS signifie « Items and Activities Important to Nuclear Safety » : les produits et activités importants pour la sûreté nucléaire."
       },
       {
-        question: "Quelle boutique permet de télécharger des applications ?",
-        answers: ["Play Store", "Galaxy Store", "App Store", "Microsoft Store"],
-        correct: 2
+        question: "Que signifie appliquer une approche graduée ?",
+        answers: [
+          "Appliquer exactement les mêmes contrôles à chaque achat",
+          "Adapter le niveau de contrôle à l’importance pour la sûreté nucléaire",
+          "Réduire les contrôles lorsque les délais sont courts",
+          "Laisser chaque fournisseur définir seul ses exigences"
+        ],
+        correct: 1,
+        explanation: "Les dispositions et contrôles sont proportionnés à l’importance des produits ou activités pour la sûreté nucléaire."
       },
       {
-        question: "Quel service Apple permet de sauvegarder les données dans le cloud ?",
-        answers: ["iCloud", "OneDrive", "Dropbox", "Google Drive"],
-        correct: 0
+        question: "Quel comportement reflète une culture de sûreté nucléaire solide ?",
+        answers: [
+          "Faire passer systématiquement les délais avant les exigences",
+          "Signaler les préoccupations et donner priorité à la sûreté dans les décisions",
+          "Éviter de documenter les problèmes mineurs",
+          "Confier toute la responsabilité de la sûreté au service qualité"
+        ],
+        correct: 1,
+        explanation: "La sûreté doit être une priorité partagée : chacun peut faire remonter une préoccupation et les décisions en tiennent compte."
       },
       {
-        question: "Quelle technologie permet les paiements sans contact avec un iPhone ?",
-        answers: ["AirDrop", "Apple Pay", "CarPlay", "Find My"],
-        correct: 1
+        question: "Comment une organisation devrait-elle maîtriser ses fournisseurs ?",
+        answers: [
+          "Les choisir uniquement selon le prix le plus bas",
+          "Évaluer et suivre leur capacité à respecter les exigences applicables",
+          "Vérifier leurs produits seulement après livraison",
+          "Supposer qu’une certification suffit pour tout contrôler"
+        ],
+        correct: 1,
+        explanation: "La maîtrise de la chaîne d’approvisionnement comprend l’évaluation, la sélection et le suivi des fournisseurs selon les exigences et les risques."
       },
       {
-        question: "Quelle fonctionnalité permet d'envoyer un fichier à un appareil Apple proche ?",
-        answers: ["AirDrop", "FaceTime", "Handoff", "Spotlight"],
-        correct: 0
+        question: "Que faire face à un produit suspect, contrefait ou frauduleux ?",
+        answers: [
+          "Le mettre en service si son apparence semble correcte",
+          "Le mettre sous contrôle, vérifier son statut et empêcher son utilisation non autorisée",
+          "Le retourner sans conserver de trace",
+          "L’accepter si le fournisseur le garantit oralement"
+        ],
+        correct: 1,
+        explanation: "Des contrôles doivent permettre de détecter ces produits, d’éviter leur utilisation et de traiter le signalement de façon maîtrisée."
       },
       {
-        question: "Quel processeur équipe les iPhone récents ?",
-        answers: ["Puce de série A", "Snapdragon", "Exynos", "Intel Core"],
-        correct: 0
+        question: "Pourquoi conserver les informations documentées et la traçabilité ?",
+        answers: [
+          "Pour retrouver l’origine, le statut et l’historique utiles d’un produit ou d’une activité",
+          "Pour remplacer les vérifications sur le terrain",
+          "Pour éviter de communiquer avec les fournisseurs",
+          "Uniquement pour archiver les factures"
+        ],
+        correct: 0,
+        explanation: "Les enregistrements et la traçabilité apportent des preuves et aident à suivre l’historique ainsi que le statut des éléments concernés."
       },
       {
-        question: "Quel système de verrouillage peut reconnaître le visage ?",
-        answers: ["Touch ID", "Face ID", "Passcode", "Find My"],
-        correct: 1
+        question: "Quelle est la bonne réaction à une non-conformité ?",
+        answers: [
+          "La masquer si le produit est déjà expédié",
+          "Maîtriser la situation, évaluer ses conséquences et traiter ses causes",
+          "Modifier les critères pour faire disparaître l’écart",
+          "Attendre qu’un audit externe la découvre"
+        ],
+        correct: 1,
+        explanation: "Il faut empêcher les conséquences non voulues, évaluer l’écart et agir sur ses causes pour éviter sa réapparition."
       },
       {
-        question: "Quel connecteur Apple utilise-t-il sur les iPhone modernes ?",
-        answers: ["Micro-USB", "USB-C", "Lightning uniquement", "Mini-USB"],
-        correct: 1
+        question: "À quoi sert l’amélioration continue du système de management de la qualité ?",
+        answers: [
+          "À démontrer que le système reste adapté et à améliorer son efficacité",
+          "À supprimer les audits internes",
+          "À remplacer les exigences réglementaires",
+          "À garantir qu’aucun incident ne pourra jamais survenir"
+        ],
+        correct: 0,
+        explanation: "L’organisation évalue régulièrement son système et cherche à améliorer son efficacité ; une norme ne garantit pas à elle seule l’absence d’incident."
       }
     ];
 
@@ -296,6 +399,9 @@
         feedbackEl.className = "feedback wrong";
       }
 
+      const explanationEl = document.createElement("small");
+      explanationEl.textContent = item.explanation;
+      feedbackEl.appendChild(explanationEl);
       nextBtn.classList.add("visible");
     }
 
@@ -303,7 +409,7 @@
       panel.style.display = "none";
       resultEl.classList.add("visible");
       document.getElementById("score").textContent = `${score}/10`;
-      document.getElementById("result-icon").textContent = score >= 8 ? "🏆" : score >= 5 ? "📱" : "🍎";
+      document.getElementById("result-icon").textContent = score >= 8 ? "🏆" : score >= 5 ? "⚛" : "📘";
       document.getElementById("result-title").textContent =
         score === 10 ? "Parfait !" : score >= 8 ? "Très bon score !" : score >= 5 ? "Pas mal !" : "À retenter !";
     }
