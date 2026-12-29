@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz iPhone</title>
+  <style>
+    :root {
+      --blue: #007aff;
+      --blue-dark: #005ecb;
+      --ink: #1d1d1f;
+      --muted: #6e6e73;
+      --line: #d2d2d7;
+      --good: #34c759;
+      --bad: #ff3b30;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 15% 15%, rgba(255, 255, 255, 0.9), transparent 30%),
+        linear-gradient(135deg, #dcecff 0%, #f6f0ff 55%, #fff0f5 100%);
+    }
+
+    .quiz {
+      width: min(680px, 100%);
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 28px;
+      box-shadow: 0 24px 60px rgba(43, 50, 82, 0.16);
+      overflow: hidden;
+    }
+
+    .header {
+      padding: 26px 28px 18px;
+      border-bottom: 1px solid #eeeef0;
+    }
+
+    .topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(24px, 5vw, 36px);
+      letter-spacing: -1px;
+    }
+
+    .counter {
+      color: var(--muted);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .progress {
+      height: 7px;
+      margin-top: 18px;
+      background: #ececf0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 10%;
+      background: var(--blue);
+      border-radius: 999px;
+      transition: width 250ms ease;
+    }
+
+    .content {
+      padding: 28px;
+    }
+
+    .question {
+      margin: 0 0 22px;
+      font-size: clamp(20px, 4vw, 27px);
+      line-height: 1.25;
+    }
+
+    .answers {
+      display: grid;
+      gap: 12px;
+    }
+
+    .answer {
+      width: 100%;
+      min-height: 58px;
+      padding: 14px 16px;
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      font-size: 17px;
+      text-align: left;
+      cursor: pointer;
+      transition: 140ms ease;
+    }
+
+    .answer:hover:not(:disabled) {
+      border-color: var(--blue);
+      transform: translateY(-1px);
+    }
+
+    .answer:disabled { cursor: default; }
+    .answer.correct { border-color: var(--good); background: #edfbea; }
+    .answer.wrong { border-color: var(--bad); background: #fff0ef; }
+
+    .feedback {
+      min-height: 24px;
+      margin: 18px 0 0;
+      font-weight: 700;
+    }
+
+    .feedback.correct { color: #248a3d; }
+    .feedback.wrong { color: #d92d20; }
+
+    .next {
+      display: none;
+      width: 100%;
+      margin-top: 18px;
+      padding: 15px 20px;
+      border: 0;
+      border-radius: 14px;
+      background: var(--blue);
+      color: #fff;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .next.visible { display: block; }
+    .next:hover { background: var(--blue-dark); }
+
+    .result {
+      display: none;
+      padding: 48px 28px;
+      text-align: center;
+    }
+
+    .result.visible { display: block; }
+    .result-icon { font-size: 72px; }
+    .result h2 { margin: 12px 0 8px; font-size: 32px; }
+    .score { color: var(--blue); font-size: 56px; font-weight: 800; }
+
+    @media (max-width: 480px) {
+      body { padding: 12px; }
+      .quiz { border-radius: 20px; }
+      .header, .content { padding-left: 20px; padding-right: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="quiz" aria-live="polite">
+    <section id="quiz-panel">
+      <header class="header">
+        <div class="topline">
+          <h1>Quiz iPhone</h1>
+          <span class="counter" id="counter">Question 1/10</span>
+        </div>
+        <div class="progress"><div class="progress-bar" id="progress"></div></div>
+      </header>
+      <div class="content">
+        <h2 class="question" id="question"></h2>
+        <div class="answers" id="answers"></div>
+        <p class="feedback" id="feedback"></p>
+        <button class="next" id="next">Question suivante</button>
+      </div>
+    </section>
+    <section class="result" id="result">
+      <div class="result-icon" id="result-icon"></div>
+      <h2 id="result-title"></h2>
+      <div class="score" id="score"></div>
+      <button class="next visible" id="restart">Recommencer</button>
+    </section>
+  </main>
+
+  <script>
+    const questions = [
+      {
+        question: "Quel fabricant produit l'iPhone ?",
+        answers: ["Samsung", "Apple", "Google", "Huawei"],
+        correct: 1
+      },
+      {
+        question: "Quel est le nom du système d'exploitation des iPhone ?",
+        answers: ["Android", "iPadOS", "iOS", "macOS"],
+        correct: 2
+      },
+      {
+        question: "Quel assistant vocal est intégré à l'iPhone ?",
+        answers: ["Alexa", "Siri", "Bixby", "Copilot"],
+        correct: 1
+      },
+      {
+        question: "Quelle boutique permet de télécharger des applications ?",
+        answers: ["Play Store", "Galaxy Store", "App Store", "Microsoft Store"],
+        correct: 2
+      },
+      {
+        question: "Quel service Apple permet de sauvegarder les données dans le cloud ?",
+        answers: ["iCloud", "OneDrive", "Dropbox", "Google Drive"],
+        correct: 0
+      },
+      {
+        question: "Quelle technologie permet les paiements sans contact avec un iPhone ?",
+        answers: ["AirDrop", "Apple Pay", "CarPlay", "Find My"],
+        correct: 1
+      },
+      {
+        question: "Quelle fonctionnalité permet d'envoyer un fichier à un appareil Apple proche ?",
+        answers: ["AirDrop", "FaceTime", "Handoff", "Spotlight"],
+        correct: 0
+      },
+      {
+        question: "Quel processeur équipe les iPhone récents ?",
+        answers: ["Puce de série A", "Snapdragon", "Exynos", "Intel Core"],
+        correct: 0
+      },
+      {
+        question: "Quel système de verrouillage peut reconnaître le visage ?",
+        answers: ["Touch ID", "Face ID", "Passcode", "Find My"],
+        correct: 1
+      },
+      {
+        question: "Quel connecteur Apple utilise-t-il sur les iPhone modernes ?",
+        answers: ["Micro-USB", "USB-C", "Lightning uniquement", "Mini-USB"],
+        correct: 1
+      }
+    ];
+
+    let current = 0;
+    let score = 0;
+    let answered = false;
+
+    const panel = document.getElementById("quiz-panel");
+    const questionEl = document.getElementById("question");
+    const answersEl = document.getElementById("answers");
+    const feedbackEl = document.getElementById("feedback");
+    const nextBtn = document.getElementById("next");
+    const counterEl = document.getElementById("counter");
+    const progressEl = document.getElementById("progress");
+    const resultEl = document.getElementById("result");
+
+    function renderQuestion() {
+      answered = false;
+      const item = questions[current];
+      counterEl.textContent = `Question ${current + 1}/10`;
+      progressEl.style.width = `${((current + 1) / questions.length) * 100}%`;
+      questionEl.textContent = item.question;
+      feedbackEl.textContent = "";
+      feedbackEl.className = "feedback";
+      nextBtn.classList.remove("visible");
+      nextBtn.textContent = current === questions.length - 1 ? "Voir mon score" : "Question suivante";
+      answersEl.replaceChildren();
+
+      item.answers.forEach((answer, index) => {
+        const button = document.createElement("button");
+        button.className = "answer";
+        button.textContent = answer;
+        button.addEventListener("click", () => chooseAnswer(index, button));
+        answersEl.appendChild(button);
+      });
+    }
+
+    function chooseAnswer(index, selectedButton) {
+      if (answered) return;
+      answered = true;
+      const item = questions[current];
+      const buttons = answersEl.querySelectorAll(".answer");
+
+      buttons.forEach((button, buttonIndex) => {
+        button.disabled = true;
+        if (buttonIndex === item.correct) button.classList.add("correct");
+      });
+
+      if (index === item.correct) {
+        score++;
+        feedbackEl.textContent = "Bonne réponse !";
+        feedbackEl.className = "feedback correct";
+      } else {
+        selectedButton.classList.add("wrong");
+        feedbackEl.textContent = "Pas tout à fait.";
+        feedbackEl.className = "feedback wrong";
+      }
+
+      nextBtn.classList.add("visible");
+    }
+
+    function showResult() {
+      panel.style.display = "none";
+      resultEl.classList.add("visible");
+      document.getElementById("score").textContent = `${score}/10`;
+      document.getElementById("result-icon").textContent = score >= 8 ? "🏆" : score >= 5 ? "📱" : "🍎";
+      document.getElementById("result-title").textContent =
+        score === 10 ? "Parfait !" : score >= 8 ? "Très bon score !" : score >= 5 ? "Pas mal !" : "À retenter !";
+    }
+
+    nextBtn.addEventListener("click", () => {
+      if (current < questions.length - 1) {
+        current++;
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    });
+
+    document.getElementById("restart").addEventListener("click", () => {
+      current = 0;
+      score = 0;
+      resultEl.classList.remove("visible");
+      panel.style.display = "block";
+      renderQuestion();
+    });
+
+    renderQuestion();
+  </script>
+</body>
+</html>
