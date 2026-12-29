@@ -41,6 +41,96 @@
       overflow: hidden;
     }
 
+    #quiz-panel { display: none; }
+    #quiz-panel.active { display: block; }
+
+    .start-screen {
+      padding: 34px;
+    }
+
+    .start-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid #e4e9e6;
+    }
+
+    .start-intro {
+      max-width: 640px;
+      margin: 32px auto 24px;
+      text-align: center;
+    }
+
+    .start-kicker {
+      margin: 0 0 8px;
+      color: #27863d;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    .start-intro h2 {
+      margin: 0;
+      font-size: clamp(25px, 4vw, 34px);
+      line-height: 1.2;
+    }
+
+    .start-intro > p:last-child {
+      margin: 12px 0 0;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .start-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .start-option {
+      min-height: 158px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 150ms ease, background 150ms ease, transform 150ms ease;
+    }
+
+    .start-option:hover, .start-option:focus-visible {
+      border-color: var(--green-dark);
+      background: #f4fbf5;
+      transform: translateY(-2px);
+    }
+
+    .start-option strong {
+      display: block;
+      color: #267c38;
+      font-size: 24px;
+    }
+
+    .start-option span {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .start-note {
+      margin: 22px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
     .header {
       padding: 24px 32px 20px;
       border-top: 8px solid var(--green);
@@ -177,6 +267,46 @@
       font-size: 14px;
       font-weight: 600;
       line-height: 1.5;
+    }
+
+    .question-art {
+      display: grid;
+      grid-template-columns: 88px minmax(0, 1fr);
+      align-items: center;
+      gap: 10px;
+      min-height: 94px;
+      padding: 9px 10px;
+      border: 1px solid #e0e6e2;
+      border-radius: 7px;
+      background: #fff;
+    }
+
+    .question-art svg { display: block; width: 88px; height: 74px; }
+    .question-art [data-illustration] { display: none; }
+    .question-art [data-illustration].active { display: inline; }
+    .art-line {
+      fill: none;
+      stroke: #47544c;
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .art-fill { fill: #e8eeea; stroke: #47544c; stroke-width: 2.5; stroke-linejoin: round; }
+    .art-accent { fill: #3dcd58; stroke: #27863d; stroke-width: 2; }
+    .art-soft { fill: #f0fbf2; stroke: #27863d; stroke-width: 2.5; stroke-linejoin: round; }
+    .question-art-copy strong {
+      display: block;
+      color: #27863d;
+      font-size: 11px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+    .question-art-copy span {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.35;
     }
 
     .plant-visual {
@@ -610,6 +740,7 @@
         padding: 10px;
       }
       .mascot-image { width: 76px; height: 76px; }
+      .question-art { grid-column: 1 / -1; }
       .plant-visual {
         grid-column: 1 / -1;
         display: grid;
@@ -624,6 +755,9 @@
 
     @media (max-width: 480px) {
       .header, .content { padding-left: 18px; padding-right: 18px; }
+      .start-screen { padding: 22px 18px; }
+      .start-options { grid-template-columns: 1fr; }
+      .start-option { min-height: auto; }
       .header { padding-top: 20px; }
       .title-row { gap: 10px; }
       .nuclear-mark { width: 42px; height: 42px; flex-basis: 42px; }
@@ -656,6 +790,31 @@
 </head>
 <body>
   <main class="quiz" aria-live="polite">
+    <section class="start-screen" id="start-screen">
+      <header class="start-header">
+        <span class="nuclear-mark" aria-hidden="true">⚛</span>
+        <div>
+          <h1>Quiz ISO 19443</h1>
+          <p class="subtitle">Qualité et culture de sûreté nucléaire</p>
+        </div>
+      </header>
+      <div class="start-intro">
+        <p class="start-kicker">Parcours de sensibilisation</p>
+        <h2>Prêt à relever le défi nucléaire ?</h2>
+        <p>Choisis la longueur du quiz. À chaque question, la centrale avance dans sa construction. À partir de 80 % de bonnes réponses, sa production d’électricité simulée démarre.</p>
+      </div>
+      <div class="start-options">
+        <button class="start-option" type="button" data-question-count="10">
+          <strong>10 questions</strong>
+          <span>Le parcours essentiel · diplôme à partir de 8 bonnes réponses</span>
+        </button>
+        <button class="start-option" type="button" data-question-count="20">
+          <strong>20 questions</strong>
+          <span>Le parcours complet · diplôme à partir de 16 bonnes réponses</span>
+        </button>
+      </div>
+      <p class="start-note">Quiz pédagogique non certifiant · les illustrations de centrale sont schématiques.</p>
+    </section>
     <section id="quiz-panel">
       <header class="header">
         <div class="topline">
@@ -675,7 +834,82 @@
       </header>
       <div class="content">
         <section class="question-column">
-          <span class="question-kicker">Parcours de sensibilisation · 10 questions</span>
+          <span class="question-kicker" id="question-kicker">Parcours de sensibilisation · 10 questions</span>
+          <div class="question-art">
+            <svg viewBox="0 0 120 90" role="img" aria-labelledby="question-art-title">
+              <title id="question-art-title">Chaîne d’approvisionnement nucléaire</title>
+              <g data-illustration="0">
+                <path class="art-line" d="M13 45 H107 M35 39 L43 45 L35 51 M77 39 L85 45 L77 51"/>
+                <rect class="art-soft" x="9" y="28" width="28" height="34" rx="5"/>
+                <rect class="art-fill" x="46" y="28" width="28" height="34" rx="5"/>
+                <rect class="art-soft" x="83" y="28" width="28" height="34" rx="5"/>
+                <path class="art-line" d="M17 39 H29 M17 47 H29 M54 39 H66 M54 47 H66 M91 39 H103 M91 47 H103"/>
+              </g>
+              <g data-illustration="1">
+                <path class="art-fill" d="M28 12 H76 L94 30 V76 H28 Z"/>
+                <path class="art-line" d="M76 12 V30 H94 M40 40 H64 M40 51 H58"/>
+                <path class="art-soft" d="M62 58 L72 68 L91 47"/>
+              </g>
+              <g data-illustration="2">
+                <path class="art-soft" d="M60 11 L99 25 V49 C99 65 83 76 60 83 C37 76 21 65 21 49 V25 Z"/>
+                <circle class="art-line" cx="60" cy="46" r="17"/>
+                <path class="art-line" d="M60 29 V63 M43 46 H77 M48 34 L72 58 M72 34 L48 58"/>
+                <circle class="art-accent" cx="60" cy="46" r="4"/>
+              </g>
+              <g data-illustration="3">
+                <path class="art-line" d="M20 28 H100 M60 20 V68 M31 28 L20 52 H42 Z M89 28 L78 52 H100 Z"/>
+                <path class="art-fill" d="M13 53 Q31 70 49 53 Z M71 53 Q89 70 107 53 Z"/>
+                <path class="art-soft" d="M39 77 H81 L74 68 H46 Z"/>
+                <circle class="art-accent" cx="60" cy="20" r="5"/>
+              </g>
+              <g data-illustration="4">
+                <circle class="art-soft" cx="45" cy="27" r="12"/>
+                <path class="art-fill" d="M23 74 V61 Q23 45 45 45 Q67 45 67 61 V74 Z"/>
+                <path class="art-fill" d="M73 20 H103 V69 H73 Z"/>
+                <path class="art-line" d="M80 31 H96 M80 42 H94 M80 53 H89 M78 61 L83 66 L94 55"/>
+                <path class="art-line" d="M61 55 H72"/>
+              </g>
+              <g data-illustration="5">
+                <path class="art-fill" d="M19 23 H75 V70 H19 Z"/>
+                <path class="art-line" d="M29 35 H64 M29 46 H58 M29 57 H51"/>
+                <circle class="art-soft" cx="80" cy="56" r="20"/>
+                <path class="art-line" d="M94 70 L108 83"/>
+                <path class="art-accent" d="M80 43 V57 M80 63 V64"/>
+              </g>
+              <g data-illustration="6">
+                <path class="art-fill" d="M20 17 H66 L82 33 V76 H20 Z"/>
+                <path class="art-line" d="M66 17 V33 H82 M31 43 H62 M31 53 H57 M31 63 H48"/>
+                <circle class="art-soft" cx="82" cy="58" r="18"/>
+                <path class="art-line" d="M95 71 L108 84"/>
+                <circle class="art-accent" cx="82" cy="58" r="4"/>
+              </g>
+              <g data-illustration="7">
+                <path class="art-fill" d="M22 13 H70 L88 31 V77 H22 Z"/>
+                <path class="art-line" d="M70 13 V31 H88 M34 42 H59 M34 53 H52"/>
+                <circle class="art-accent" cx="38" cy="67" r="5"/>
+                <circle class="art-accent" cx="60" cy="67" r="5"/>
+                <circle class="art-accent" cx="82" cy="67" r="5"/>
+                <path class="art-line" d="M43 67 H55 M65 67 H77"/>
+              </g>
+              <g data-illustration="8">
+                <path class="art-soft" d="M60 13 L106 75 H14 Z"/>
+                <path class="art-line" d="M60 36 V53 M60 63 V64"/>
+                <path class="art-line" d="M27 25 Q45 10 64 17 M64 17 L55 12 M64 17 L57 24"/>
+                <path class="art-line" d="M93 70 Q76 84 56 78 M56 78 L65 73 M56 78 L63 85"/>
+              </g>
+              <g data-illustration="9">
+                <path class="art-line" d="M22 72 V20 M22 72 H103"/>
+                <path class="art-fill" d="M31 61 L48 48 L62 55 L86 30 L99 38 V72 H31 Z"/>
+                <path class="art-line" d="M73 23 H90 V40 M89 24 L63 51"/>
+                <circle class="art-accent" cx="48" cy="48" r="4"/>
+                <circle class="art-accent" cx="62" cy="55" r="4"/>
+              </g>
+            </svg>
+            <div class="question-art-copy">
+              <strong id="question-art-heading">Chaîne d’approvisionnement</strong>
+              <span id="question-art-caption">Les acteurs contribuent ensemble à la sûreté.</span>
+            </div>
+          </div>
           <h2 class="question" id="question"></h2>
           <div class="answers" id="answers"></div>
           <p class="feedback" id="feedback"></p>
@@ -690,37 +924,37 @@
           <div class="plant-visual" id="plant-visual" data-motion="wave" aria-label="Illustration pédagogique des étapes de construction d’une centrale">
             <svg viewBox="0 0 280 155" role="img" aria-labelledby="plant-title">
               <title id="plant-title">Le chantier de la centrale évolue au fil des questions</title>
-              <path class="build-part" data-build-stage="1" d="M12 128 H268" fill="none" stroke="#cbd5cf" stroke-width="3"/>
-              <g class="build-part" data-build-stage="1" fill="none" stroke="#9ba8a0" stroke-dasharray="4 4">
+              <path class="build-part" data-build-stage="2" d="M12 128 H268" fill="none" stroke="#cbd5cf" stroke-width="3"/>
+              <g class="build-part" data-build-stage="2" fill="none" stroke="#9ba8a0" stroke-dasharray="4 4">
                 <path d="M22 124 V105 H258 V124"/>
                 <path d="M30 109 L44 96 M44 109 L30 96"/>
               </g>
-              <path class="build-part" data-build-stage="2" d="M34 123 H244 L235 115 H43 Z" fill="#cfd8d2" stroke="#68736d" stroke-width="2"/>
-              <g class="build-part" data-build-stage="3" fill="none" stroke="#849189" stroke-width="4">
+              <path class="build-part" data-build-stage="4" d="M34 123 H244 L235 115 H43 Z" fill="#cfd8d2" stroke="#68736d" stroke-width="2"/>
+              <g class="build-part" data-build-stage="6" fill="none" stroke="#849189" stroke-width="4">
                 <path d="M54 115 V76 M72 115 V65 M91 115 V76 M49 76 H96 M67 65 H96"/>
               </g>
-              <path class="build-part" data-build-stage="4" d="M43 115 V78 Q43 71 50 71 H96 Q103 71 103 78 V115 Z" fill="#e8eeea" stroke="#68736d" stroke-width="2"/>
-              <path class="build-part" data-build-stage="5" d="M43 73 Q73 36 103 73" fill="#dce5df" stroke="#68736d" stroke-width="2"/>
-              <g class="build-part" data-build-stage="6" fill="#e8eeea" stroke="#68736d" stroke-width="2">
+              <path class="build-part" data-build-stage="8" d="M43 115 V78 Q43 71 50 71 H96 Q103 71 103 78 V115 Z" fill="#e8eeea" stroke="#68736d" stroke-width="2"/>
+              <path class="build-part" data-build-stage="10" d="M43 73 Q73 36 103 73" fill="#dce5df" stroke="#68736d" stroke-width="2"/>
+              <g class="build-part" data-build-stage="12" fill="#e8eeea" stroke="#68736d" stroke-width="2">
                 <path d="M119 115 V83 H188 V115 Z"/>
                 <path d="M115 83 L130 71 H177 L192 83 Z"/>
               </g>
-              <path class="build-part" data-build-stage="7" d="M101 91 H119 M103 101 H130" fill="none" stroke="#2da947" stroke-width="3"/>
-              <g class="build-part" data-build-stage="8" fill="#fff" stroke="#68736d" stroke-width="2">
+              <path class="build-part" data-build-stage="14" d="M101 91 H119 M103 101 H130" fill="none" stroke="#2da947" stroke-width="3"/>
+              <g class="build-part" data-build-stage="16" fill="#fff" stroke="#68736d" stroke-width="2">
                 <circle cx="151" cy="99" r="11"/>
                 <path d="M162 99 H178 M151 88 V110"/>
               </g>
-              <g class="build-part plant-tower" data-build-stage="9" fill="#e8eeea" stroke="#68736d" stroke-width="2">
+              <g class="build-part plant-tower" data-build-stage="18" fill="#e8eeea" stroke="#68736d" stroke-width="2">
                 <path d="M199 115 C204 99 205 84 209 74 Q213 68 220 74 C224 84 225 99 230 115 Z"/>
                 <path d="M235 115 L243 86 L251 115 M239 100 H247 M237 107 H249" fill="none"/>
               </g>
-              <path class="build-part" data-build-stage="9" d="M205 86 L243 86 M207 96 L240 96" fill="none" stroke="#87948c" stroke-width="1.5"/>
-              <g class="build-part" data-build-stage="10" fill="#cbd5cf">
+              <path class="build-part" data-build-stage="18" d="M205 86 L243 86 M207 96 L240 96" fill="none" stroke="#87948c" stroke-width="1.5"/>
+              <g class="build-part" data-build-stage="20" fill="#cbd5cf">
                 <circle class="plant-steam" cx="211" cy="65" r="5"/>
                 <circle class="plant-steam secondary" cx="222" cy="61" r="4"/>
                 <circle class="plant-light" cx="174" cy="85" r="4" fill="#3dcd58"/>
               </g>
-              <path class="build-part plant-flow" data-build-stage="10" d="M152 99 H256" fill="none" stroke="#3dcd58" stroke-width="3" stroke-linecap="round"/>
+              <path class="build-part plant-flow" data-build-stage="20" d="M152 99 H256" fill="none" stroke="#3dcd58" stroke-width="3" stroke-linecap="round"/>
             </svg>
             <p class="plant-caption" id="plant-caption">Chantier en préparation</p>
             <p class="plant-stage" id="plant-stage" aria-live="polite"></p>
@@ -892,13 +1126,145 @@
         explanation: "L’organisation évalue régulièrement son système et cherche à améliorer son efficacité ; une norme ne garantit pas à elle seule l’absence d’incident.",
         mascotLine: "Progresser, c’est ne jamais relâcher la sûreté.",
         motion: "celebrate"
+      },
+      {
+        question: "Quel est le rôle de la direction dans le système de management de la qualité ?",
+        answers: [
+          "Déléguer toute responsabilité au service qualité",
+          "Assumer son leadership et intégrer la qualité et la sûreté aux activités",
+          "Intervenir uniquement après un incident",
+          "Remplacer les exigences clients par des objectifs internes"
+        ],
+        correct: 1,
+        explanation: "La direction doit démontrer son leadership, définir l’orientation du système et veiller à ce que les exigences soient intégrées aux processus.",
+        mascotLine: "L’engagement de la direction donne le cap.",
+        motion: "wave"
+      },
+      {
+        question: "Pourquoi comprendre le contexte de son organisation et les besoins pertinents ?",
+        answers: [
+          "Pour déterminer les enjeux et exigences à prendre en compte dans le système",
+          "Pour éviter d’identifier les parties intéressées",
+          "Pour remplacer l’analyse des risques par une liste générique",
+          "Pour limiter le système aux seuls objectifs financiers"
+        ],
+        correct: 0,
+        explanation: "La compréhension du contexte et des exigences pertinentes aide à définir un système de management adapté aux enjeux de l’organisation.",
+        mascotLine: "Un système efficace commence par comprendre son environnement.",
+        motion: "pulse"
+      },
+      {
+        question: "Que doit faire une organisation pour garantir la compétence des personnes concernées ?",
+        answers: [
+          "Se fier uniquement à l’ancienneté",
+          "Déterminer les compétences nécessaires et agir pour les acquérir",
+          "Former uniquement après la découverte d’un défaut",
+          "Considérer qu’une procédure remplace toute compétence"
+        ],
+        correct: 1,
+        explanation: "L’organisation détermine les compétences nécessaires, s’assure que les personnes les possèdent et évalue l’efficacité des actions engagées.",
+        mascotLine: "Les compétences protègent la qualité des gestes.",
+        motion: "orbit"
+      },
+      {
+        question: "Comment contribuer à la culture de sûreté au quotidien ?",
+        answers: [
+          "Respecter les consignes et signaler rapidement une préoccupation",
+          "Poursuivre une tâche même si une anomalie est détectée",
+          "Laisser les sujets de sûreté aux seuls spécialistes",
+          "Éviter de poser des questions pour tenir les délais"
+        ],
+        correct: 0,
+        explanation: "La culture de sûreté repose notamment sur la vigilance, la communication ouverte et la remontée des préoccupations par tous.",
+        mascotLine: "Parler d’un doute, c’est déjà agir pour la sûreté.",
+        motion: "bounce"
+      },
+      {
+        question: "Quand les conditions de travail ou les équipements doivent-ils être maîtrisés ?",
+        answers: [
+          "Uniquement lors de la visite d’un auditeur",
+          "Lorsqu’ils peuvent influencer la conformité des produits ou services",
+          "Seulement après la livraison au client",
+          "Jamais si les opérateurs sont expérimentés"
+        ],
+        correct: 1,
+        explanation: "L’infrastructure et l’environnement de travail doivent être adaptés lorsque leur maîtrise est nécessaire pour obtenir des produits et services conformes.",
+        mascotLine: "Un travail maîtrisé a besoin d’un environnement adapté.",
+        motion: "glow"
+      },
+      {
+        question: "Si l’organisation réalise des activités de conception, que doit-elle prévoir ?",
+        answers: [
+          "Des étapes maîtrisées de revue, vérification et validation selon le besoin",
+          "Une validation uniquement après mise en service",
+          "Aucun enregistrement pour garder la conception confidentielle",
+          "La suppression des exigences du client"
+        ],
+        correct: 0,
+        explanation: "Les activités de conception applicables doivent être planifiées et maîtrisées, avec des revues, vérifications et validations appropriées.",
+        mascotLine: "La conception aussi se vérifie à chaque étape.",
+        motion: "nod"
+      },
+      {
+        question: "Que faire lorsqu’une modification peut affecter un produit ou un service ?",
+        answers: [
+          "La mettre en œuvre sans analyse si elle semble mineure",
+          "La revoir et la maîtriser avant sa mise en œuvre",
+          "Effacer les anciennes versions sans conserver d’historique",
+          "Laisser le fournisseur décider sans informer les personnes concernées"
+        ],
+        correct: 1,
+        explanation: "Les changements doivent être revus et maîtrisés afin de préserver la conformité et de conserver les informations documentées nécessaires.",
+        mascotLine: "Un changement maîtrisé évite les mauvaises surprises.",
+        motion: "alert"
+      },
+      {
+        question: "Pourquoi vérifier et étalonner les équipements de mesure utilisés pour les contrôles ?",
+        answers: [
+          "Pour s’assurer que les résultats de mesure sont fiables",
+          "Pour supprimer les critères d’acceptation",
+          "Pour remplacer la traçabilité des produits",
+          "Pour éviter de documenter les inspections"
+        ],
+        correct: 0,
+        explanation: "Les ressources de mesure doivent être adaptées et maîtrisées afin que les résultats utilisés pour démontrer la conformité soient valides.",
+        mascotLine: "Une mesure fiable commence par un instrument maîtrisé.",
+        motion: "zoom"
+      },
+      {
+        question: "À quoi sert un audit interne du système de management ?",
+        answers: [
+          "À vérifier de façon planifiée si le système répond aux exigences et est appliqué",
+          "À certifier officiellement l’organisation",
+          "À remplacer toutes les inspections de produits",
+          "À rechercher uniquement des erreurs individuelles"
+        ],
+        correct: 0,
+        explanation: "Les audits internes fournissent des éléments pour vérifier la conformité et l’application effective du système de management.",
+        mascotLine: "L’audit fait le point pour mieux progresser.",
+        motion: "shake"
+      },
+      {
+        question: "Que permet la revue de direction ?",
+        answers: [
+          "Évaluer périodiquement si le système reste pertinent, adéquat et efficace",
+          "Éviter de suivre les objectifs qualité",
+          "Remplacer la consultation des résultats d’audit",
+          "Garantir automatiquement l’absence de non-conformité"
+        ],
+        correct: 0,
+        explanation: "La revue de direction examine des informations pertinentes sur les performances et aide à décider des améliorations ou changements nécessaires.",
+        mascotLine: "Prendre du recul aide à garder le bon cap.",
+        motion: "celebrate"
       }
     ];
 
     let current = 0;
     let score = 0;
     let answered = false;
+    let selectedQuestions = [];
 
+    const startScreenEl = document.getElementById("start-screen");
     const panel = document.getElementById("quiz-panel");
     const questionEl = document.getElementById("question");
     const answersEl = document.getElementById("answers");
@@ -913,26 +1279,80 @@
     const plantVisualEl = document.getElementById("plant-visual");
     const plantCaptionEl = document.getElementById("plant-caption");
     const plantStageEl = document.getElementById("plant-stage");
+    const questionKickerEl = document.getElementById("question-kicker");
     const diplomaEl = document.getElementById("diploma");
     const diplomaScoreEl = document.getElementById("diploma-score");
     const generationCardEl = document.getElementById("generation-card");
     const generationTitleEl = document.getElementById("generation-title");
     const generationStatusEl = document.getElementById("generation-status");
     const constructionStages = [
-      "Préparation du site",
-      "Fondations du chantier",
-      "Ossature des bâtiments",
-      "Bâtiment réacteur",
-      "Enceinte de confinement",
-      "Bâtiment des équipements",
-      "Liaisons entre bâtiments",
+      "Préparation du site et études",
+      "Implantation et balisage du chantier",
+      "Terrassement des zones principales",
+      "Fondations des bâtiments",
+      "Réseaux enterrés et infrastructures",
+      "Montage de l’ossature",
+      "Élévation du bâtiment réacteur",
+      "Construction de l’enceinte de confinement",
+      "Pose des structures internes",
+      "Construction du bâtiment des équipements",
+      "Installation des systèmes et tuyauteries",
+      "Raccordement des systèmes auxiliaires",
+      "Pose des équipements électromécaniques",
       "Installation du groupe turbo-alternateur",
-      "Raccordement au réseau",
-      "Essais et mise en service simulés"
+      "Contrôles et essais des équipements",
+      "Vérifications des systèmes de sûreté",
+      "Raccordement et préparation du réseau",
+      "Essais d’ensemble et préparation au démarrage",
+      "Vérifications finales de mise en service",
+      "Production électrique simulée"
     ];
+    const questionIllustrations = [
+      {
+        title: "Chaîne d’approvisionnement nucléaire",
+        caption: "Les acteurs contribuent ensemble à la sûreté."
+      },
+      {
+        title: "Système de management de la qualité",
+        caption: "Une base qualité renforcée pour le secteur nucléaire."
+      },
+      {
+        title: "Produits et activités importants pour la sûreté",
+        caption: "Identifier les éléments qui comptent pour la sûreté."
+      },
+      {
+        title: "Approche graduée selon les enjeux",
+        caption: "Proportionner les contrôles à l’importance pour la sûreté."
+      },
+      {
+        title: "Culture de sûreté partagée",
+        caption: "Chaque personne contribue aux décisions sûres."
+      },
+      {
+        title: "Évaluation et suivi des fournisseurs",
+        caption: "Vérifier les exigences tout au long de la chaîne."
+      },
+      {
+        title: "Détection d’un produit suspect",
+        caption: "Isoler, vérifier et empêcher toute utilisation non autorisée."
+      },
+      {
+        title: "Traçabilité des documents et activités",
+        caption: "Conserver l’historique et le statut des éléments."
+      },
+      {
+        title: "Traitement d’une non-conformité",
+        caption: "Maîtriser l’écart et agir sur ses causes."
+      },
+      {
+        title: "Amélioration continue",
+        caption: "Évaluer le système et faire progresser son efficacité."
+      }
+    ];
+    const questionIllustrationMap = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 4, 0, 4, 4, 2, 1, 6, 5, 1, 9];
 
     function updateGoodCount() {
-      goodCountEl.textContent = `Bonnes réponses : ${score}/${questions.length}`;
+      goodCountEl.textContent = `Bonnes réponses : ${score}/${selectedQuestions.length}`;
     }
 
     function updateConstructionStage(stage) {
@@ -940,20 +1360,30 @@
       plantVisualEl.querySelectorAll("[data-build-stage]").forEach((part) => {
         part.classList.toggle("built", Number(part.dataset.buildStage) <= stage);
       });
-      plantCaptionEl.textContent = `Étape ${stage}/${questions.length}`;
+      plantCaptionEl.textContent = `Étape ${stage}/${constructionStages.length}`;
       plantStageEl.textContent = `${constructionStages[stage - 1]} · progression pédagogique, non à l’échelle`;
     }
 
     function renderQuestion() {
       answered = false;
-      const item = questions[current];
-      counterEl.textContent = `Question ${current + 1}/${questions.length}`;
+      const item = selectedQuestions[current];
+      counterEl.textContent = `Question ${current + 1}/${selectedQuestions.length}`;
       updateGoodCount();
-      progressEl.style.width = `${((current + 1) / questions.length) * 100}%`;
+      progressEl.style.width = `${((current + 1) / selectedQuestions.length) * 100}%`;
       mascotLineEl.textContent = item.mascotLine;
       mascotStripEl.dataset.motion = item.motion;
       plantVisualEl.dataset.motion = item.motion;
-      updateConstructionStage(current + 1);
+      questionKickerEl.textContent = `Parcours de sensibilisation · ${selectedQuestions.length} questions`;
+      const illustrationIndex = questionIllustrationMap[current];
+      const illustration = questionIllustrations[illustrationIndex];
+      const illustrationSvg = document.querySelector(".question-art svg");
+      illustrationSvg.querySelectorAll("[data-illustration]").forEach((group, index) => {
+        group.classList.toggle("active", index === illustrationIndex);
+      });
+      document.getElementById("question-art-title").textContent = illustration.title;
+      document.getElementById("question-art-heading").textContent = illustration.title;
+      document.getElementById("question-art-caption").textContent = illustration.caption;
+      updateConstructionStage(Math.ceil(((current + 1) / selectedQuestions.length) * constructionStages.length));
       questionEl.classList.remove("question-enter");
       void questionEl.offsetWidth;
       questionEl.classList.add("question-enter");
@@ -961,7 +1391,7 @@
       feedbackEl.textContent = "";
       feedbackEl.className = "feedback";
       nextBtn.classList.remove("visible");
-      nextBtn.textContent = current === questions.length - 1 ? "Voir mon score" : "Question suivante";
+      nextBtn.textContent = current === selectedQuestions.length - 1 ? "Voir mon score" : "Question suivante";
       answersEl.replaceChildren();
 
       item.answers.forEach((answer, index) => {
@@ -981,7 +1411,7 @@
     function chooseAnswer(index, selectedButton) {
       if (answered) return;
       answered = true;
-      const item = questions[current];
+      const item = selectedQuestions[current];
       const buttons = answersEl.querySelectorAll(".answer");
 
       buttons.forEach((button, buttonIndex) => {
@@ -1007,16 +1437,16 @@
     }
 
     function showResult() {
-      const passingScore = Math.ceil(questions.length * 0.8);
+      const passingScore = Math.ceil(selectedQuestions.length * 0.8);
       const passed = score >= passingScore;
-      panel.style.display = "none";
+      panel.classList.remove("active");
       resultEl.classList.add("visible");
-      document.getElementById("score").textContent = `${score}/${questions.length}`;
-      document.getElementById("result-icon").textContent = passed ? "🏅" : score >= questions.length / 2 ? "⚛" : "📘";
+      document.getElementById("score").textContent = `${score}/${selectedQuestions.length}`;
+      document.getElementById("result-icon").textContent = passed ? "🏅" : score >= selectedQuestions.length / 2 ? "⚛" : "📘";
       document.getElementById("result-title").textContent =
-        score === questions.length ? "Parfait !" : passed ? "Bravo, seuil atteint !" : score >= questions.length / 2 ? "Pas mal !" : "À retenter !";
+        score === selectedQuestions.length ? "Parfait !" : passed ? "Bravo, seuil atteint !" : score >= selectedQuestions.length / 2 ? "Pas mal !" : "À retenter !";
       diplomaEl.classList.toggle("visible", passed);
-      diplomaScoreEl.textContent = `${score}/${questions.length} bonnes réponses · ${Math.round((score / questions.length) * 100)} %`;
+      diplomaScoreEl.textContent = `${score}/${selectedQuestions.length} bonnes réponses · ${Math.round((score / selectedQuestions.length) * 100)} %`;
       plantVisualEl.classList.toggle("operational", passed);
       generationCardEl.classList.toggle("active", passed);
       generationTitleEl.textContent = passed
@@ -1024,16 +1454,31 @@
         : "La centrale reste en phase de construction";
       generationStatusEl.textContent = passed
         ? "La centrale est représentée en fonctionnement et l’électricité est envoyée vers le réseau. Cette animation est une simulation pédagogique, pas une mise en service réelle."
-        : `Il fallait au moins ${passingScore}/${questions.length} bonnes réponses. Recommence le quiz pour atteindre le seuil et lancer la production simulée.`;
+        : `Il fallait au moins ${passingScore}/${selectedQuestions.length} bonnes réponses. Recommence le quiz pour atteindre le seuil et lancer la production simulée.`;
     }
 
     nextBtn.addEventListener("click", () => {
-      if (current < questions.length - 1) {
+      if (current < selectedQuestions.length - 1) {
         current++;
         renderQuestion();
       } else {
         showResult();
       }
+    });
+
+    document.querySelectorAll("[data-question-count]").forEach((button) => {
+      button.addEventListener("click", () => {
+        selectedQuestions = questions.slice(0, Number(button.dataset.questionCount));
+        current = 0;
+        score = 0;
+        resultEl.classList.remove("visible");
+        diplomaEl.classList.remove("visible");
+        plantVisualEl.classList.remove("operational");
+        generationCardEl.classList.remove("active");
+        startScreenEl.hidden = true;
+        panel.classList.add("active");
+        renderQuestion();
+      });
     });
 
     document.getElementById("restart").addEventListener("click", () => {
@@ -1043,11 +1488,10 @@
       plantVisualEl.classList.remove("operational");
       generationCardEl.classList.remove("active");
       resultEl.classList.remove("visible");
-      panel.style.display = "block";
-      renderQuestion();
+      panel.classList.remove("active");
+      startScreenEl.hidden = false;
     });
 
-    renderQuestion();
   </script>
 </body>
 </html>
