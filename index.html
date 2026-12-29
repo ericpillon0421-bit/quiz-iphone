@@ -193,6 +193,13 @@
       height: auto;
     }
 
+    .plant-visual .build-part {
+      opacity: 0;
+      transition: opacity 450ms ease, transform 450ms ease;
+    }
+
+    .plant-visual .build-part.built { opacity: 1; }
+
     .plant-steam {
       animation: steam-rise 2.8s ease-in-out infinite;
       transform-box: fill-box;
@@ -203,7 +210,12 @@
 
     .plant-flow {
       stroke-dasharray: 7 8;
-      animation: power-flow 2.2s linear infinite;
+      opacity: 0.2;
+    }
+
+    .plant-visual.operational .plant-flow {
+      opacity: 1;
+      animation: power-flow 700ms linear infinite;
     }
 
     .plant-light {
@@ -220,7 +232,7 @@
     [data-motion="nod"] .plant-light { animation-delay: 450ms; }
     [data-motion="alert"] .plant-light { animation: alert-signal 450ms ease-in-out 2; }
     [data-motion="zoom"] .plant-steam { animation-duration: 1.4s; }
-    [data-motion="shake"] .plant-flow { animation: power-flow 550ms linear infinite; }
+    [data-motion="shake"].operational .plant-flow { animation-duration: 550ms; }
     [data-motion="celebrate"] .plant-light { animation-duration: 500ms; }
 
     @keyframes steam-rise {
@@ -254,6 +266,46 @@
       letter-spacing: 0.6px;
       text-align: center;
       text-transform: uppercase;
+    }
+
+    .plant-stage {
+      margin: 6px 0 0;
+      color: #27863d;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.4;
+      text-align: center;
+    }
+
+    .generation-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 160px;
+      align-items: center;
+      gap: 16px;
+      max-width: 620px;
+      margin: 18px auto;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #f5f7f6;
+      text-align: left;
+    }
+
+    .generation-copy h3 { margin: 0 0 6px; font-size: 18px; }
+    .generation-copy p { margin: 0; color: var(--muted); line-height: 1.45; }
+    .generation-visual { width: 100%; height: auto; }
+    .power-flow { stroke-dasharray: 6 8; }
+    .generation-card.active {
+      border-color: #9bd9a7;
+      background: #f0fbf2;
+      animation: generation-start 650ms ease-out both;
+    }
+    .generation-card.active .power-flow { animation: power-flow 700ms linear infinite; }
+    .generation-card.active .plant-light { animation-duration: 500ms; }
+
+    @keyframes generation-start {
+      from { opacity: 0.5; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
     }
 
     .question-kicker {
@@ -566,6 +618,8 @@
         gap: 8px;
       }
       .plant-caption { margin: 0; }
+      .plant-stage { grid-column: 1 / -1; }
+      .generation-card { grid-template-columns: minmax(0, 1fr) 110px; gap: 10px; }
     }
 
     @media (max-width: 480px) {
@@ -586,6 +640,8 @@
       .diploma-mascot { width: 76px; height: 76px; }
       .diploma-seal { grid-column: 1; grid-row: 2; justify-self: center; }
       .diploma-copy { grid-column: 2; grid-row: 1 / span 2; }
+      .generation-card { grid-template-columns: 1fr; text-align: center; }
+      .generation-visual { width: 140px; margin: 0 auto; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -631,30 +687,43 @@
             <span class="mascot-label">Mission sûreté</span>
             <p class="mascot-line" id="mascot-line"></p>
           </figcaption>
-          <div class="plant-visual" id="plant-visual" data-motion="wave" aria-label="Illustration animée d’une centrale nucléaire">
-            <svg viewBox="0 0 260 140" role="img" aria-labelledby="plant-title">
-              <title id="plant-title">Centrale nucléaire schématique avec vapeur et flux d’énergie</title>
-              <path d="M10 122 Q130 112 250 122" fill="none" stroke="#cbd5cf" stroke-width="3"/>
-              <g class="plant-tower" fill="#e8eeea" stroke="#68736d" stroke-width="2">
-                <path d="M28 115 C36 94 40 60 46 35 C49 22 74 22 77 35 C83 60 88 94 96 115 Z"/>
-                <path d="M83 115 C91 96 95 67 101 47 C104 35 126 35 129 47 C135 67 139 96 147 115 Z"/>
+          <div class="plant-visual" id="plant-visual" data-motion="wave" aria-label="Illustration pédagogique des étapes de construction d’une centrale">
+            <svg viewBox="0 0 280 155" role="img" aria-labelledby="plant-title">
+              <title id="plant-title">Le chantier de la centrale évolue au fil des questions</title>
+              <path class="build-part" data-build-stage="1" d="M12 128 H268" fill="none" stroke="#cbd5cf" stroke-width="3"/>
+              <g class="build-part" data-build-stage="1" fill="none" stroke="#9ba8a0" stroke-dasharray="4 4">
+                <path d="M22 124 V105 H258 V124"/>
+                <path d="M30 109 L44 96 M44 109 L30 96"/>
               </g>
-              <path d="M40 77 H83 M96 78 H135" fill="none" stroke="#c5d0ca" stroke-width="2"/>
-              <g fill="#cbd5cf">
-                <circle class="plant-steam" cx="54" cy="24" r="8"/>
-                <circle class="plant-steam secondary" cx="68" cy="18" r="7"/>
-                <circle class="plant-steam" cx="109" cy="38" r="7"/>
-                <circle class="plant-steam secondary" cx="122" cy="32" r="6"/>
+              <path class="build-part" data-build-stage="2" d="M34 123 H244 L235 115 H43 Z" fill="#cfd8d2" stroke="#68736d" stroke-width="2"/>
+              <g class="build-part" data-build-stage="3" fill="none" stroke="#849189" stroke-width="4">
+                <path d="M54 115 V76 M72 115 V65 M91 115 V76 M49 76 H96 M67 65 H96"/>
               </g>
-              <g fill="#dfe6e2" stroke="#68736d" stroke-width="2">
-                <path d="M151 79 H231 V115 H151 Z"/>
-                <path d="M144 79 L160 66 H218 L235 79 Z"/>
+              <path class="build-part" data-build-stage="4" d="M43 115 V78 Q43 71 50 71 H96 Q103 71 103 78 V115 Z" fill="#e8eeea" stroke="#68736d" stroke-width="2"/>
+              <path class="build-part" data-build-stage="5" d="M43 73 Q73 36 103 73" fill="#dce5df" stroke="#68736d" stroke-width="2"/>
+              <g class="build-part" data-build-stage="6" fill="#e8eeea" stroke="#68736d" stroke-width="2">
+                <path d="M119 115 V83 H188 V115 Z"/>
+                <path d="M115 83 L130 71 H177 L192 83 Z"/>
               </g>
-              <path d="M164 90 H174 V101 H164 Z M183 90 H193 V101 H183 Z M202 90 H212 V101 H202 Z" fill="#fff" stroke="#a9b5ae"/>
-              <circle class="plant-light" cx="223" cy="73" r="4" fill="#3dcd58"/>
-              <path class="plant-flow" d="M14 128 Q130 116 246 128" fill="none" stroke="#3dcd58" stroke-width="3" stroke-linecap="round"/>
+              <path class="build-part" data-build-stage="7" d="M101 91 H119 M103 101 H130" fill="none" stroke="#2da947" stroke-width="3"/>
+              <g class="build-part" data-build-stage="8" fill="#fff" stroke="#68736d" stroke-width="2">
+                <circle cx="151" cy="99" r="11"/>
+                <path d="M162 99 H178 M151 88 V110"/>
+              </g>
+              <g class="build-part plant-tower" data-build-stage="9" fill="#e8eeea" stroke="#68736d" stroke-width="2">
+                <path d="M199 115 C204 99 205 84 209 74 Q213 68 220 74 C224 84 225 99 230 115 Z"/>
+                <path d="M235 115 L243 86 L251 115 M239 100 H247 M237 107 H249" fill="none"/>
+              </g>
+              <path class="build-part" data-build-stage="9" d="M205 86 L243 86 M207 96 L240 96" fill="none" stroke="#87948c" stroke-width="1.5"/>
+              <g class="build-part" data-build-stage="10" fill="#cbd5cf">
+                <circle class="plant-steam" cx="211" cy="65" r="5"/>
+                <circle class="plant-steam secondary" cx="222" cy="61" r="4"/>
+                <circle class="plant-light" cx="174" cy="85" r="4" fill="#3dcd58"/>
+              </g>
+              <path class="build-part plant-flow" data-build-stage="10" d="M152 99 H256" fill="none" stroke="#3dcd58" stroke-width="3" stroke-linecap="round"/>
             </svg>
-            <p class="plant-caption">Sûreté et énergie</p>
+            <p class="plant-caption" id="plant-caption">Chantier en préparation</p>
+            <p class="plant-stage" id="plant-stage" aria-live="polite"></p>
           </div>
         </figure>
       </div>
@@ -674,6 +743,20 @@
       <div class="result-icon" id="result-icon"></div>
       <h2 id="result-title"></h2>
       <div class="score" id="score"></div>
+      <article class="generation-card" id="generation-card" aria-live="polite">
+        <div class="generation-copy">
+          <h3 id="generation-title"></h3>
+          <p id="generation-status"></p>
+        </div>
+        <svg class="generation-visual" viewBox="0 0 180 110" role="img" aria-label="Illustration de la centrale et du réseau électrique">
+          <path d="M8 96 H172" stroke="#cbd5cf" stroke-width="3"/>
+          <path d="M23 91 C29 75 29 50 37 36 Q45 28 53 36 C61 50 61 75 67 91 Z" fill="#e8eeea" stroke="#68736d" stroke-width="2"/>
+          <path d="M78 91 V58 H127 V91 Z M74 58 L86 47 H119 L131 58 Z" fill="#e8eeea" stroke="#68736d" stroke-width="2"/>
+          <circle class="plant-light" cx="119" cy="66" r="4" fill="#3dcd58"/>
+          <path d="M140 91 L150 45 L160 91 M145 68 H155 M143 77 H157" fill="none" stroke="#68736d" stroke-width="2"/>
+          <path class="power-flow" d="M120 66 H151" fill="none" stroke="#3dcd58" stroke-width="3"/>
+        </svg>
+      </article>
       <button class="next visible" id="restart">Recommencer</button>
     </section>
   </main>
@@ -828,11 +911,37 @@
     const mascotStripEl = document.getElementById("mascot-strip");
     const mascotLineEl = document.getElementById("mascot-line");
     const plantVisualEl = document.getElementById("plant-visual");
+    const plantCaptionEl = document.getElementById("plant-caption");
+    const plantStageEl = document.getElementById("plant-stage");
     const diplomaEl = document.getElementById("diploma");
     const diplomaScoreEl = document.getElementById("diploma-score");
+    const generationCardEl = document.getElementById("generation-card");
+    const generationTitleEl = document.getElementById("generation-title");
+    const generationStatusEl = document.getElementById("generation-status");
+    const constructionStages = [
+      "Préparation du site",
+      "Fondations du chantier",
+      "Ossature des bâtiments",
+      "Bâtiment réacteur",
+      "Enceinte de confinement",
+      "Bâtiment des équipements",
+      "Liaisons entre bâtiments",
+      "Installation du groupe turbo-alternateur",
+      "Raccordement au réseau",
+      "Essais et mise en service simulés"
+    ];
 
     function updateGoodCount() {
       goodCountEl.textContent = `Bonnes réponses : ${score}/${questions.length}`;
+    }
+
+    function updateConstructionStage(stage) {
+      plantVisualEl.dataset.stage = stage;
+      plantVisualEl.querySelectorAll("[data-build-stage]").forEach((part) => {
+        part.classList.toggle("built", Number(part.dataset.buildStage) <= stage);
+      });
+      plantCaptionEl.textContent = `Étape ${stage}/${questions.length}`;
+      plantStageEl.textContent = `${constructionStages[stage - 1]} · progression pédagogique, non à l’échelle`;
     }
 
     function renderQuestion() {
@@ -844,6 +953,7 @@
       mascotLineEl.textContent = item.mascotLine;
       mascotStripEl.dataset.motion = item.motion;
       plantVisualEl.dataset.motion = item.motion;
+      updateConstructionStage(current + 1);
       questionEl.classList.remove("question-enter");
       void questionEl.offsetWidth;
       questionEl.classList.add("question-enter");
@@ -907,6 +1017,14 @@
         score === questions.length ? "Parfait !" : passed ? "Bravo, seuil atteint !" : score >= questions.length / 2 ? "Pas mal !" : "À retenter !";
       diplomaEl.classList.toggle("visible", passed);
       diplomaScoreEl.textContent = `${score}/${questions.length} bonnes réponses · ${Math.round((score / questions.length) * 100)} %`;
+      plantVisualEl.classList.toggle("operational", passed);
+      generationCardEl.classList.toggle("active", passed);
+      generationTitleEl.textContent = passed
+        ? "Seuil atteint : production simulée lancée !"
+        : "La centrale reste en phase de construction";
+      generationStatusEl.textContent = passed
+        ? "La centrale est représentée en fonctionnement et l’électricité est envoyée vers le réseau. Cette animation est une simulation pédagogique, pas une mise en service réelle."
+        : `Il fallait au moins ${passingScore}/${questions.length} bonnes réponses. Recommence le quiz pour atteindre le seuil et lancer la production simulée.`;
     }
 
     nextBtn.addEventListener("click", () => {
@@ -922,6 +1040,8 @@
       current = 0;
       score = 0;
       diplomaEl.classList.remove("visible");
+      plantVisualEl.classList.remove("operational");
+      generationCardEl.classList.remove("active");
       resultEl.classList.remove("visible");
       panel.style.display = "block";
       renderQuestion();
