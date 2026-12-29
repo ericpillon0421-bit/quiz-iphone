@@ -6,13 +6,13 @@
   <title>Quiz ISO 19443 | Culture de sûreté nucléaire</title>
   <style>
     :root {
-      --blue: #00b89c;
-      --blue-dark: #008f7a;
-      --ink: #15283e;
-      --muted: #66788c;
-      --line: #d4dfe8;
-      --good: #18864b;
-      --bad: #c63732;
+      --green: #3dcd58;
+      --green-dark: #25a83f;
+      --ink: #252b2a;
+      --muted: #626b68;
+      --line: #d7ddda;
+      --good: #258343;
+      --bad: #b83232;
     }
 
     * { box-sizing: border-box; }
@@ -26,24 +26,23 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       color: var(--ink);
       background:
-        radial-gradient(circle at 15% 12%, rgba(0, 184, 156, 0.22), transparent 30%),
-        radial-gradient(circle at 88% 84%, rgba(244, 179, 65, 0.15), transparent 28%),
-        linear-gradient(135deg, #091a2b 0%, #10283e 55%, #17374b 100%);
+        radial-gradient(circle at 12% 12%, rgba(61, 205, 88, 0.12), transparent 30%),
+        linear-gradient(135deg, #edf1ef 0%, #f7f8f7 55%, #e8eeea 100%);
     }
 
     .quiz {
       width: min(680px, 100%);
-      background: rgba(250, 252, 253, 0.98);
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: #fff;
+      border: 1px solid #dfe5e1;
       border-radius: 28px;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.32);
+      box-shadow: 0 24px 60px rgba(26, 42, 33, 0.14);
       overflow: hidden;
     }
 
     .header {
       padding: 26px 28px 18px;
-      border-bottom: 1px solid #294257;
-      background: linear-gradient(120deg, #10243a, #17364b);
+      border-bottom: 4px solid var(--green);
+      background: linear-gradient(120deg, #252b2a, #343c39);
     }
 
     .topline {
@@ -66,10 +65,10 @@
       height: 48px;
       flex: 0 0 48px;
       place-items: center;
-      border: 1px solid rgba(244, 179, 65, 0.45);
+      border: 1px solid rgba(61, 205, 88, 0.5);
       border-radius: 15px;
-      background: rgba(244, 179, 65, 0.12);
-      color: #f4b341;
+      background: rgba(61, 205, 88, 0.12);
+      color: var(--green);
       font-size: 27px;
     }
 
@@ -77,17 +76,17 @@
       margin: 0;
       font-size: clamp(24px, 5vw, 36px);
       letter-spacing: -1px;
-      color: #f6fafc;
+      color: #fff;
     }
 
     .subtitle {
       margin: 6px 0 0;
-      color: #a9bdcc;
+      color: #c5cfca;
       font-size: 14px;
     }
 
     .counter {
-      color: #c0d0dc;
+      color: #e2e8e4;
       font-weight: 700;
       white-space: nowrap;
     }
@@ -95,7 +94,7 @@
     .progress {
       height: 7px;
       margin-top: 18px;
-      background: #31485b;
+      background: #505956;
       border-radius: 999px;
       overflow: hidden;
     }
@@ -103,7 +102,7 @@
     .progress-bar {
       height: 100%;
       width: 10%;
-      background: #f4b341;
+      background: var(--green);
       border-radius: 999px;
       transition: width 250ms ease;
     }
@@ -112,10 +111,119 @@
       padding: 28px;
     }
 
+    .mascot-strip {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-height: 112px;
+      margin: 0 0 24px;
+      padding: 12px 16px;
+      overflow: hidden;
+      border: 1px solid #d7e8da;
+      border-radius: 20px;
+      background: linear-gradient(110deg, #f2f8f3, #fbfdfb);
+    }
+
+    .mascot-image {
+      width: 88px;
+      height: 88px;
+      flex: 0 0 88px;
+      border: 3px solid #fff;
+      border-radius: 18px;
+      object-fit: cover;
+      object-position: center 54%;
+      box-shadow: 0 4px 14px rgba(34, 57, 40, 0.18);
+      will-change: transform;
+    }
+
+    .mascot-label {
+      color: #248b3b;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    .mascot-line {
+      margin: 5px 0 0;
+      color: #38433e;
+      font-size: 15px;
+      font-weight: 650;
+      line-height: 1.4;
+    }
+
     .question {
       margin: 0 0 22px;
       font-size: clamp(20px, 4vw, 27px);
       line-height: 1.25;
+    }
+
+    .question-enter {
+      animation: question-enter 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+
+    @keyframes question-enter {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    [data-motion="wave"] .mascot-image { animation: mascot-wave 700ms ease both; }
+    [data-motion="pulse"] .mascot-image { animation: mascot-pulse 650ms ease both; }
+    [data-motion="orbit"] .mascot-image { animation: mascot-orbit 800ms ease both; }
+    [data-motion="bounce"] .mascot-image { animation: mascot-bounce 720ms ease both; }
+    [data-motion="glow"] .mascot-image { animation: mascot-glow 900ms ease both; }
+    [data-motion="nod"] .mascot-image { animation: mascot-nod 650ms ease both; }
+    [data-motion="alert"] .mascot-image { animation: mascot-alert 500ms ease both; }
+    [data-motion="zoom"] .mascot-image { animation: mascot-zoom 700ms ease both; }
+    [data-motion="shake"] .mascot-image { animation: mascot-shake 500ms ease both; }
+    [data-motion="celebrate"] .mascot-image { animation: mascot-celebrate 850ms ease both; }
+
+    @keyframes mascot-wave {
+      0%, 100% { transform: rotate(0); }
+      30% { transform: rotate(-8deg); }
+      65% { transform: rotate(7deg); }
+    }
+    @keyframes mascot-pulse {
+      0%, 100% { transform: scale(1); }
+      45% { transform: scale(1.09); }
+    }
+    @keyframes mascot-orbit {
+      0%, 100% { transform: rotate(0) scale(1); }
+      35% { transform: rotate(-7deg) scale(1.04); }
+      70% { transform: rotate(7deg) scale(1.04); }
+    }
+    @keyframes mascot-bounce {
+      0%, 100% { transform: translateY(0); }
+      35% { transform: translateY(-10px); }
+      65% { transform: translateY(2px); }
+    }
+    @keyframes mascot-glow {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.18); }
+    }
+    @keyframes mascot-nod {
+      0%, 100% { transform: rotate(0); }
+      35% { transform: rotate(-6deg); }
+      70% { transform: rotate(4deg); }
+    }
+    @keyframes mascot-alert {
+      0%, 100% { transform: translateX(0); }
+      25%, 75% { transform: translateX(-4px); }
+      50% { transform: translateX(4px); }
+    }
+    @keyframes mascot-zoom {
+      0%, 100% { transform: scale(1); }
+      45% { transform: scale(1.1); }
+    }
+    @keyframes mascot-shake {
+      0%, 100% { transform: rotate(0); }
+      20%, 60% { transform: rotate(-5deg); }
+      40%, 80% { transform: rotate(5deg); }
+    }
+    @keyframes mascot-celebrate {
+      0%, 100% { transform: translateY(0) rotate(0); }
+      40% { transform: translateY(-12px) rotate(-5deg); }
+      75% { transform: translateY(1px) rotate(5deg); }
     }
 
     .answers {
@@ -139,7 +247,7 @@
     }
 
     .answer:hover:not(:disabled) {
-      border-color: var(--blue);
+      border-color: var(--green);
       transform: translateY(-1px);
     }
 
@@ -153,8 +261,8 @@
       font-weight: 700;
     }
 
-    .feedback.correct { color: #248a3d; }
-    .feedback.wrong { color: #d92d20; }
+    .feedback.correct { color: #207d38; }
+    .feedback.wrong { color: #b83232; }
     .feedback small {
       display: block;
       margin-top: 5px;
@@ -171,7 +279,7 @@
       padding: 15px 20px;
       border: 0;
       border-radius: 14px;
-      background: var(--blue);
+      background: var(--green);
       color: #fff;
       font: inherit;
       font-weight: 800;
@@ -179,7 +287,7 @@
     }
 
     .next.visible { display: block; }
-    .next:hover { background: var(--blue-dark); }
+    .next:hover { background: var(--green-dark); }
 
     .result {
       display: none;
@@ -190,12 +298,23 @@
     .result.visible { display: block; }
     .result-icon { font-size: 72px; }
     .result h2 { margin: 12px 0 8px; font-size: 32px; }
-    .score { color: var(--blue); font-size: 56px; font-weight: 800; }
+    .score { color: #268d3f; font-size: 56px; font-weight: 800; }
 
     @media (max-width: 480px) {
       body { padding: 12px; }
       .quiz { border-radius: 20px; }
       .header, .content { padding-left: 20px; padding-right: 20px; }
+      .mascot-strip { gap: 12px; padding: 10px; }
+      .mascot-image { width: 72px; height: 72px; flex-basis: 72px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
@@ -216,6 +335,13 @@
         <div class="progress"><div class="progress-bar" id="progress"></div></div>
       </header>
       <div class="content">
+        <figure class="mascot-strip" id="mascot-strip" data-motion="wave">
+          <img class="mascot-image" src="mascotte-nuc-team.png" alt="Mascotte NUC TEAM">
+          <figcaption>
+            <span class="mascot-label">Mission sûreté</span>
+            <p class="mascot-line" id="mascot-line"></p>
+          </figcaption>
+        </figure>
         <h2 class="question" id="question"></h2>
         <div class="answers" id="answers"></div>
         <p class="feedback" id="feedback"></p>
@@ -241,7 +367,9 @@
           "Aux organismes de radioprotection uniquement"
         ],
         correct: 0,
-        explanation: "Elle vise les organisations de la chaîne d’approvisionnement du secteur nucléaire dont les produits ou services peuvent être importants pour la sûreté."
+        explanation: "Elle vise les organisations de la chaîne d’approvisionnement du secteur nucléaire dont les produits ou services peuvent être importants pour la sûreté.",
+        mascotLine: "Bienvenue dans le réseau des fournisseurs du nucléaire !",
+        motion: "wave"
       },
       {
         question: "Quel est le lien entre l’ISO 19443 et l’ISO 9001 ?",
@@ -252,7 +380,9 @@
           "Elle définit des règles de conception des réacteurs"
         ],
         correct: 1,
-        explanation: "L’ISO 19443 reprend la base du système de management de la qualité de l’ISO 9001 et la complète pour la chaîne d’approvisionnement nucléaire."
+        explanation: "L’ISO 19443 reprend la base du système de management de la qualité de l’ISO 9001 et la complète pour la chaîne d’approvisionnement nucléaire.",
+        mascotLine: "La qualité s’appuie sur une base commune.",
+        motion: "pulse"
       },
       {
         question: "Que désigne l’expression « ITNS » dans le contexte de la norme ?",
@@ -263,7 +393,9 @@
           "Les indicateurs de temps de fonctionnement"
         ],
         correct: 1,
-        explanation: "ITNS signifie « Items and Activities Important to Nuclear Safety » : les produits et activités importants pour la sûreté nucléaire."
+        explanation: "ITNS signifie « Items and Activities Important to Nuclear Safety » : les produits et activités importants pour la sûreté nucléaire.",
+        mascotLine: "Repérons ce qui compte pour la sûreté.",
+        motion: "orbit"
       },
       {
         question: "Que signifie appliquer une approche graduée ?",
@@ -274,7 +406,9 @@
           "Laisser chaque fournisseur définir seul ses exigences"
         ],
         correct: 1,
-        explanation: "Les dispositions et contrôles sont proportionnés à l’importance des produits ou activités pour la sûreté nucléaire."
+        explanation: "Les dispositions et contrôles sont proportionnés à l’importance des produits ou activités pour la sûreté nucléaire.",
+        mascotLine: "Le bon niveau de maîtrise, au bon endroit.",
+        motion: "bounce"
       },
       {
         question: "Quel comportement reflète une culture de sûreté nucléaire solide ?",
@@ -285,7 +419,9 @@
           "Confier toute la responsabilité de la sûreté au service qualité"
         ],
         correct: 1,
-        explanation: "La sûreté doit être une priorité partagée : chacun peut faire remonter une préoccupation et les décisions en tiennent compte."
+        explanation: "La sûreté doit être une priorité partagée : chacun peut faire remonter une préoccupation et les décisions en tiennent compte.",
+        mascotLine: "La sûreté se cultive ensemble, chaque jour.",
+        motion: "glow"
       },
       {
         question: "Comment une organisation devrait-elle maîtriser ses fournisseurs ?",
@@ -296,7 +432,9 @@
           "Supposer qu’une certification suffit pour tout contrôler"
         ],
         correct: 1,
-        explanation: "La maîtrise de la chaîne d’approvisionnement comprend l’évaluation, la sélection et le suivi des fournisseurs selon les exigences et les risques."
+        explanation: "La maîtrise de la chaîne d’approvisionnement comprend l’évaluation, la sélection et le suivi des fournisseurs selon les exigences et les risques.",
+        mascotLine: "Un fournisseur fiable se choisit et se suit.",
+        motion: "nod"
       },
       {
         question: "Que faire face à un produit suspect, contrefait ou frauduleux ?",
@@ -307,7 +445,9 @@
           "L’accepter si le fournisseur le garantit oralement"
         ],
         correct: 1,
-        explanation: "Des contrôles doivent permettre de détecter ces produits, d’éviter leur utilisation et de traiter le signalement de façon maîtrisée."
+        explanation: "Des contrôles doivent permettre de détecter ces produits, d’éviter leur utilisation et de traiter le signalement de façon maîtrisée.",
+        mascotLine: "Un doute ? On isole, on vérifie, on signale.",
+        motion: "alert"
       },
       {
         question: "Pourquoi conserver les informations documentées et la traçabilité ?",
@@ -318,7 +458,9 @@
           "Uniquement pour archiver les factures"
         ],
         correct: 0,
-        explanation: "Les enregistrements et la traçabilité apportent des preuves et aident à suivre l’historique ainsi que le statut des éléments concernés."
+        explanation: "Les enregistrements et la traçabilité apportent des preuves et aident à suivre l’historique ainsi que le statut des éléments concernés.",
+        mascotLine: "Chaque étape doit pouvoir être retracée.",
+        motion: "zoom"
       },
       {
         question: "Quelle est la bonne réaction à une non-conformité ?",
@@ -329,7 +471,9 @@
           "Attendre qu’un audit externe la découvre"
         ],
         correct: 1,
-        explanation: "Il faut empêcher les conséquences non voulues, évaluer l’écart et agir sur ses causes pour éviter sa réapparition."
+        explanation: "Il faut empêcher les conséquences non voulues, évaluer l’écart et agir sur ses causes pour éviter sa réapparition.",
+        mascotLine: "On maîtrise l’écart et on traite sa cause.",
+        motion: "shake"
       },
       {
         question: "À quoi sert l’amélioration continue du système de management de la qualité ?",
@@ -340,7 +484,9 @@
           "À garantir qu’aucun incident ne pourra jamais survenir"
         ],
         correct: 0,
-        explanation: "L’organisation évalue régulièrement son système et cherche à améliorer son efficacité ; une norme ne garantit pas à elle seule l’absence d’incident."
+        explanation: "L’organisation évalue régulièrement son système et cherche à améliorer son efficacité ; une norme ne garantit pas à elle seule l’absence d’incident.",
+        mascotLine: "Progresser, c’est ne jamais relâcher la sûreté.",
+        motion: "celebrate"
       }
     ];
 
@@ -356,12 +502,19 @@
     const counterEl = document.getElementById("counter");
     const progressEl = document.getElementById("progress");
     const resultEl = document.getElementById("result");
+    const mascotStripEl = document.getElementById("mascot-strip");
+    const mascotLineEl = document.getElementById("mascot-line");
 
     function renderQuestion() {
       answered = false;
       const item = questions[current];
       counterEl.textContent = `Question ${current + 1}/10`;
       progressEl.style.width = `${((current + 1) / questions.length) * 100}%`;
+      mascotLineEl.textContent = item.mascotLine;
+      mascotStripEl.dataset.motion = item.motion;
+      questionEl.classList.remove("question-enter");
+      void questionEl.offsetWidth;
+      questionEl.classList.add("question-enter");
       questionEl.textContent = item.question;
       feedbackEl.textContent = "";
       feedbackEl.className = "feedback";
